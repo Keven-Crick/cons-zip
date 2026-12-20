@@ -4,6 +4,7 @@ type: software
 title: "cons-zip: Single-Pass Exact-Integer Conservation-Preserving and Divergence-Free Lossy Scientific Field Compression"
 version: 1.0.0
 date-released: 2026-12-20
+doi: "10.5281/zenodo.25445591"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/cons-zip"
 authors:
