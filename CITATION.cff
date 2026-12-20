@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use cons-zip, please cite it as below."
+type: software
+title: "cons-zip: Single-Pass Exact-Integer Conservation-Preserving and Divergence-Free Lossy Scientific Field Compression"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/cons-zip"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - scientific data compression
+  - exact mass conservation
+  - divergence-free vector fields
+  - integer lifting
+  - C++20

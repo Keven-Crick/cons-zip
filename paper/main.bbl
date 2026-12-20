@@ -1,0 +1,40 @@
+\begin{thebibliography}{1}
+
+\bibitem{Lee2022mgardlambda}
+Jaemoon Lee, Qian Gong, Jong~Youl Choi, Tania Banerjee, Scott Klasky, Sanjay
+  Ranka, and Anand Rangarajan.
+\newblock Error-bounded learned scientific data compression with preservation
+  of derived quantities.
+\newblock {\em Applied Sciences}, 12(13):6718, 2022.
+\newblock \url{https://doi.org/10.3390/app12136718}.
+
+\bibitem{Liang2023sz3}
+Xin Liang, Kai Zhao, Sheng Di, Sihuan Li, Robert Underwood, Ali~M. Gok, Jiannan
+  Tian, Junjing Deng, Jon~C. Calhoun, Dingwen Tao, Zizhong Chen, and Franck
+  Cappello.
+\newblock {SZ3}: A modular framework for composing prediction-based
+  error-bounded lossy compressors.
+\newblock {\em IEEE Transactions on Big Data}, 9(2):485--498, 2023.
+\newblock \url{https://doi.org/10.1109/TBDATA.2022.3201176}.
+
+\bibitem{Lindstrom2014zfp}
+Peter Lindstrom.
+\newblock Fixed-rate compressed floating-point arrays.
+\newblock {\em IEEE Transactions on Visualization and Computer Graphics},
+  20(12):2674--2683, 2014.
+\newblock \url{https://doi.org/10.1109/TVCG.2014.2346458}.
+
+\bibitem{Reshniak2024lifting}
+Viktor Reshniak, Elaine Ferguson, Qian Gong, Rick Archibald, and Scott Klasky.
+\newblock Lifting-based {MGARD} for scientific data compression.
+\newblock {\em Applied Mathematics and Modeling in Computing}, 2024.
+\newblock \url{https://doi.org/10.3934/ammc.2024021}.
+
+\bibitem{Tyree2026safeguards}
+Juniper Tyree, Robert Underwood, Milan Kl{\"o}wer, et~al.
+\newblock Compression safeguards: Declarative constraint preservation for
+  scientific lossy compression.
+\newblock {\em Geoscientific Model Development}, 19:11265--11335, 2026.
+\newblock \url{https://doi.org/10.5194/gmd-19-11265-2026}.
+
+\end{thebibliography}

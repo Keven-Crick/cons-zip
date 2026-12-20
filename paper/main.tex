@@ -1,0 +1,89 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={cons-zip: Single-Pass Exact-Integer Conservation-Preserving and Divergence-Free Lossy Scientific Field Compression},
+  pdfauthor={Keven Crick},
+  pdfsubject={Scientific Data Compression, Exact Mass Conservation, Discrete Divergence-Free Fields, Integer Lifting, C++20}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{cons-zip: Single-Pass Exact-Integer Conservation-Preserving Scientific Field Compression}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} \texttt{cons-zip}: Single-Pass Exact-Integer Conservation-Preserving\\[4pt]
+  and Divergence-Free Lossy Scientific Field Compression}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad ISO C++20 (Hash-Disjoint Verifier)}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+\texttt{cons-zip} is a standalone ISO C++20 library (\texttt{src/cons\_zip.hpp}), smoke falsifier (\texttt{src/cons\_zip\_smoke.cpp}), and hash-disjoint clean-room verifier (\texttt{src/cons\_zip\_verify.cpp}) implementing single-pass exact-integer conservation-preserving lossy compression over $\mathbb{Z}$ for 3D scientific fields (cf.\ SZ3~\cite{Liang2023sz3}, ZFP~\cite{Lindstrom2014zfp}, MGARD-$\lambda$~\cite{Lee2022mgardlambda}, Lifting MGARD~\cite{Reshniak2024lifting}, and Compression Safeguards~\cite{Tyree2026safeguards}). Scalar fields are lifted onto an exact dyadic integer lattice and split top-down inside provably non-empty additive feasible intervals, guaranteeing strict pointwise $L_\infty \le \varepsilon$, exact zero integer box and global mass drift, and exact positivity ($\tilde{q}_i \ge 0$) when enabled; staggered-grid divergence-free vector fields ($\mathrm{div}_h F = 0$) are coded via single-pass axial-gauge ($A_z = 0$) integer curl inversion so $\mathrm{div}_h \tilde{F}_{\mathrm{int}} = 0$ identically at every cell. Across $64^3$ deterministic synthetic fields (\texttt{atm\_smooth}, \texttt{shock\_density}, staggered \texttt{vortex\_mhd}, and \texttt{white\_noise} control) at $\varepsilon_{\mathrm{rel}} \in \{10^{-2}, 10^{-3}, 10^{-4}\}$, every case passes exactness and independent verification byte-identically on \texttt{x86\_64} and \texttt{aarch64}. On a shared rANS backend, \texttt{cons-zip} achieves higher compression ratios than a conservation-preserving QP-repair baseline on $9/9$ physical-field cases and meets the $\ge 0.75\times$ Lorenzo baseline gate at $10^{-3}$ and $10^{-4}$, \textbf{but loses to unconstrained SZ3-style interpolation on every case ($0.13\times$--$0.80\times$ of its ratio on physical fields)}, quantifying the rate cost of exact conservation. \textbf{Synthetic $64^3$ data only; SDRBench / real-archive evaluation is not done; no real-archive storage claim is made. Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification, Honest Negative vs.\ Unconstrained SZ3-Style, and Scope}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Verification:} Byte-identical outputs across \texttt{x86\_64} and \texttt{aarch64}, $4/4$ planted tamper mutants caught by the hash-disjoint standalone verifier (\texttt{src/cons\_zip\_verify.cpp}), strict $L_\infty$ bound, exact $0$ integer box/global mass drift, exact nonnegativity, and exact discrete $\mathrm{div}_h \tilde{F}_{\mathrm{int}} = 0$ on all $64^3$ synthetic test cases.
+  \item \textbf{Honest Rate-Distortion Trade-off:} Achieves higher compression ratios than post-hoc QP-repair conservation on $9/9$ physical-field cases on a shared rANS backend, but \textbf{loses to unconstrained SZ3-style interpolation on every tested case ($0.13\times$--$0.80\times$ on physical fields)}.
+  \item \textbf{Strict Scope Limits:} Deterministic $64^3$ synthetic fields only; real scientific benchmarks (SDRBench, ERA5, CESM, Athena++) are deferred. Prior art includes SZ3~\cite{Liang2023sz3}, ZFP~\cite{Lindstrom2014zfp}, MGARD-$\lambda$~\cite{Lee2022mgardlambda}, Lifting MGARD~\cite{Reshniak2024lifting}, and Compression Safeguards~\cite{Tyree2026safeguards}. Dated December~20, 2026; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+{\footnotesize\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "title": "cons-zip: Single-Pass Exact-Integer Conservation-Preserving and Divergence-Free Lossy Scientific Field Compression",
+  "description": "Version 1.0.0. Standalone ISO C++20 exact-integer conservation-preserving lossy scientific field compressor (cons_zip.hpp), falsifier (cons_zip_smoke.cpp), and hash-disjoint clean-room verifier (cons_zip_verify.cpp). Dual-ISA verified byte-identically across x86_64 and aarch64 on 64^3 synthetic fields (atm_smooth, shock_density, staggered vortex_mhd, white_noise) at eps_rel 1e-2, 1e-3, 1e-4: strict Linf bound, exact zero integer box/global mass drift, exact positivity, exact staggered div_h F = 0, and 4/4 tamper mutants caught. Achieves higher compression ratios than QP-repair conservation on 9/9 physical cases on a shared rANS backend, but loses to unconstrained SZ3-style interpolation on every case (0.13x-0.80x on physical fields). Synthetic data only; SDRBench/real archives deferred. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "scientific data compression",
+    "exact mass conservation",
+    "divergence-free vector fields",
+    "C++20"
+  ]
+}
